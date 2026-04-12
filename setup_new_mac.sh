@@ -18,10 +18,16 @@ https://itunes.apple.com/au/app/magnet/id441258766?mt=12
 
 # download nerd fonts
 
-which -s brew
-if [[ $? != 0 ]] ; then
+if ! command -v brew >/dev/null 2>&1; then
   echo "installing homebrew"
-  /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+
+# Ensure brew is available in this shell after fresh install.
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
 fi
 
 echo "install brew dependencies"
