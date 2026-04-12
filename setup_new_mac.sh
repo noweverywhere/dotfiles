@@ -153,33 +153,7 @@ echo "Put screenshots in ~/screenshots/ instead of ~/Desktop to  keep things tid
 mkdir -p ~/screenshots
 defaults write com.apple.screencapture location ~/screenshots
 
-echo "setup vim config"
-# https://github.com/junegunn/vim-plug
-curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-
-cat | vim - <<EOF
-" Below are the steps you need to perform to set up vim
-" Note lines starting with the following charachters:
-" '"' are comments/instructions
-" ':' are vim commands
-" '!' are shell commands)
-
-:PlugInstall "to install plugins
-
-" Below are the steps to compile command-t when managing plugins with Plug
-
-:ruby puts RUBY_VERSION
-"remember ruby version printed above, you will need replace
-"ruby_version below with it
-
-!pushd ~/.vim/plugged/Command-T/ruby/command-t/ext/command-t
-# !rbenv use ruby_version
-!ruby extconf.rb
-!make
-!popd
-EOF
-
-echo "you got to the spot after vim"
+print_line "${cyan}Open nvim once to let lazy.nvim install plugins${reset}"
 
 mkdir ~/code/vendor
 git clone git@github.com:alb12-la/KBOS.git ~/code/vendor/kbos
