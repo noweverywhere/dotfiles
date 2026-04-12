@@ -86,19 +86,44 @@ read -n 1 -s -r -p "Press any key to continue"
 #   brew install heroku
 # fi
 
-SSH_DIR="/Users/$USER/.ssh/"
-if [ ! -d $SSH_DIR ]; then
-  echo "Setup SSH Keys"
-  mkdir ~/.ssh
-  pushd ~/.ssh
-  ssh-keygen -t rsa -b 4096 -C "marinus@noweveryhere.ca"
-  popd
+SSH_DIR="/Users/$USER/.ssh"
+mkdir -p "$SSH_DIR"
 
-  echo -n "Hit enter to automatically copy ssh key into clipboard and to paste it into github"
-  pbcopy < ~/.ssh/id_rsa.pub
-  open -a "Google Chrome" https://github.com/settings/keys
+SSH_KEY_PATH=""
+for key_name in id_ed25519 id_ecdsa id_rsa; do
+  if [[ -f "$SSH_DIR/$key_name" && -f "$SSH_DIR/$key_name.pub" ]]; then
+    SSH_KEY_PATH="$SSH_DIR/$key_name"
+    break
+  fi
+done
+
+if [[ -z "$SSH_KEY_PATH" ]]; then
+  echo "No existing SSH key found. Generating ed25519 key..."
+  ssh-keygen -t ed25519 -C "marinus@noweverywhere.ca" -f "$SSH_DIR/id_ed25519"
+  SSH_KEY_PATH="$SSH_DIR/id_ed25519"
 else
-  echo "~/.ssh already exists so we assume the keys are already set up"
+  echo "Using existing SSH key: $SSH_KEY_PATH"
+fi
+
+eval "$(ssh-agent -s)" >/dev/null
+if ssh-add --help 2>&1 | grep -q -- "--apple-use-keychain"; then
+  ssh-add --apple-use-keychain "$SSH_KEY_PATH" >/dev/null 2>&1 || true
+else
+  ssh-add "$SSH_KEY_PATH" >/dev/null 2>&1 || true
+fi
+
+if command -v gh >/dev/null 2>&1; then
+  if ! gh auth status >/dev/null 2>&1; then
+    echo "Authenticate GitHub CLI (web flow will open)..."
+    gh auth login --git-protocol ssh --web
+  fi
+
+  if gh auth status >/dev/null 2>&1; then
+    pub_key_contents=$(cat "$SSH_KEY_PATH.pub")
+    if ! gh ssh-key list 2>/dev/null | grep -Fq "$pub_key_contents"; then
+      gh ssh-key add "$SSH_KEY_PATH.pub" --title "$(hostname)-$(date +%Y-%m-%d)"
+    fi
+  fi
 fi
 
 
