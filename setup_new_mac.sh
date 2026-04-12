@@ -25,9 +25,8 @@ if [[ $? != 0 ]] ; then
 fi
 
 echo "install brew dependencies"
-# it might me nicer to have these deps listed in a seperate file, but the idea
-# is to curl this one file and it should take care of everything in one step
-# TODO: Look into Homebre-bundle: https://github.com/Homebrew/homebrew-bundle
+# Keep brew dependencies inline on purpose so this script remains a single file
+# that can be fetched via curl/wget and run directly on a new machine.
 cat <<BREW_DEPS > Brewfile
 brew "git"
 brew "direnv"
@@ -37,7 +36,7 @@ brew "tree"
 brew "tmux"
 brew "jq"
 brew "rg"
-brew "nvm"
+# brew "nvm" # consider using mise instead
 brew "git-flow"
 brew "fzf"
 brew "bat"
