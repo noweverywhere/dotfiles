@@ -9,11 +9,11 @@ reset='\033[0m'
 printf "%b\n" "${red}This is red text${reset}"
 
 function print_line() {
-  printf "%b\n" $1
+  printf "%b\n" "$1"
 }
 
-read -p "Don't foget to install Magnet to snap windows to the edges:
-https://itunes.apple.com/au/app/magnet/id441258766?mt=12
+read -p "Don't forget to install Magnet to snap windows to the edges:
+https://apps.apple.com/app/magnet/id441258766
 (hit enter to continue)"
 
 # download nerd fonts
@@ -71,7 +71,7 @@ mv Brewfile{.tmp,}
 # Install puma-dev as a launchd agent
 #
 
-print_line "${cyan}Enable Hack Nerd Font in iTerm2 as your non-ascii font${reset}" 
+print_line "${cyan}Enable Hack Nerd Font in iTerm2 as your non-ASCII font${reset}"
 print_line "iTerm2 -> Preferences -> Profiles -> Text -> Non-ASCII Font -> Hack Nerd Font"
 read -n 1 -s -r -p "Press any key to continue"
 
@@ -149,7 +149,7 @@ $DOTFILES_DIR/install.sh
 # below repo is to disable bluetooth when computer goes to sleep
 # git clone git@github.com:alb12-la/KBOS.git
 
-echo "Put screenshots in ~/screenshots/ instead of ~/Desktop to  keep things tidy"
+echo "Put screenshots in ~/screenshots/ instead of ~/Desktop to keep things tidy"
 mkdir -p ~/screenshots
 defaults write com.apple.screencapture location ~/screenshots
 
