@@ -54,6 +54,8 @@ brew "postgresql"
 brew "redis"
 brew "awscli"
 brew "asimov"
+brew "gh"
+brew "git-delta"
 cask "slack"
 cask "iterm2"
 cask "1password"
@@ -72,8 +74,6 @@ mv Brewfile{.tmp,}
 print_line "${cyan}Enable Hack Nerd Font in iTerm2 as your non-ascii font${reset}" 
 print_line "iTerm2 -> Preferences -> Profiles -> Text -> Non-ASCII Font -> Hack Nerd Font"
 read -n 1 -s -r -p "Press any key to continue"
-
-pip3 install diff-highlight
 
 # for postgres shell to work with command `psql` you need a db name after $USER
 # the below command creates that db.
