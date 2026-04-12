@@ -187,8 +187,6 @@ cd ~/code/vendor/kbos/
 git checkout b696696
 chmod +x install.sh
 
-npm install -g git-checkout-interactive
-
 $(brew --prefix)/opt/fzf/install
 
 # files that need to be copied from old computer
