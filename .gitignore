@@ -11,3 +11,51 @@ github-copilot/apps.json
 
 # btop runtime log
 btop/btop.log
+
+# Wire Guard
+wg-*.conf
+
+# Cursor databases
+cursor/**/*.db
+cursor/**/*.db-shm
+cursor/**/*.db-wal
+
+# Android local state; keep application settings
+.android/*
+!.android/analytics.settings
+
+# Caddy runtime state; keep explicit configuration
+caddy/*
+!caddy/Caddyfile
+!caddy/caddy.json
+
+# npm update-notifier state
+configstore/*
+
+# Homebrew local state; keep trust configuration
+homebrew/*
+!homebrew/trust.json
+
+# lazygit runtime data; keep configuration
+lazygit/*
+!lazygit/config.yml
+
+# lnav runtime data and bundled defaults; keep custom configuration and formats
+lnav/*
+!lnav/config.json
+!lnav/configs/
+lnav/configs/*
+!lnav/configs/*.json
+!lnav/formats/
+lnav/formats/*
+!lnav/formats/*.json
+!lnav/formats/*.lnav
+!lnav/formats/*.sh
+!lnav/formats/*.sql
+
+# mise runtime data; keep configuration
+mise/*
+!mise/config.toml
+
+# rclone local data and configuration (may contain credentials)
+rclone/*
