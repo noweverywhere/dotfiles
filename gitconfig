@@ -82,10 +82,15 @@
   show = delta
   diff = delta
 
+[include]
+  path = /opt/homebrew/share/git-delta/themes.gitconfig
+
 [delta]
+  features = chameleon
   navigate = true
   light = false
   side-by-side = false
+  line-numbers = true
 
 [gitflow "branch"]
         master = master
