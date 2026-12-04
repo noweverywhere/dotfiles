@@ -19,10 +19,10 @@ wg-*.conf
 cursor/**/*.db
 cursor/**/*.db-shm
 cursor/**/*.db-wal
+cursor/*.json
 
-# Android local state; keep application settings
+# Android local state
 .android/*
-!.android/analytics.settings
 
 # Caddy runtime state; keep explicit configuration
 caddy/*
