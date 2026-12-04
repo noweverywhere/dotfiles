@@ -22,3 +22,11 @@ alias current_branch="git rev-parse --abbrev-ref HEAD"
 alias same_remote="git branch --set-upstream-to=origin/\$(current_branch) \$(current_branch)"
 
 alias erb_lint="bundle exec erblint app/**/*.{html,js,text}{+*,}.erb --autocorrect"
+
+if command -v pbcopy >/dev/null 2>&1; then
+  alias cpwd="pwd | tr -d '\n' | pbcopy"
+elif command -v xclip >/dev/null 2>&1; then
+  alias cpwd="pwd | tr -d '\n' | xclip -selection clipboard"
+elif command -v xsel >/dev/null 2>&1; then
+  alias cpwd="pwd | tr -d '\n' | xsel --clipboard --input"
+fi

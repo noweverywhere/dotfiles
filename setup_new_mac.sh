@@ -42,7 +42,7 @@ brew "tree"
 brew "tmux"
 brew "jq"
 brew "rg"
-# brew "nvm" # consider using mise instead
+brew "mise"
 brew "git-flow"
 brew "fzf"
 brew "bat"

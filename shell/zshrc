@@ -11,6 +11,10 @@ alias non_a='export PROMPT=$NON_ANON_PROMPT'
 
 eval "$(direnv hook zsh)"
 
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+fi
+
 # when using zsh in vi mode the history search binding is changed to be different
 # from ^r. Change it back for familiarity and consistency
 bindkey '^r' history-incremental-search-backward
@@ -34,7 +38,7 @@ export LSCOLORS=GxFxCxDxBxegedabagaced
 
 zstyle ':completion:*' menu select
 autoload -Uz compinit
-compinit
+compinit -C
 
 export PATH="/Users/marinus/.local/bin:$PATH"
 
