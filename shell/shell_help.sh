@@ -128,3 +128,11 @@ for f in \
 do
   [ -f "$f" ] && . "$f"
 done
+
+if [[ "$OSTYPE" == darwin* ]]; then
+  ccd() {
+    local dir
+    dir=$(cd "${1:-.}" && pwd) || return
+    open "claude://code/new?folder=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$dir")"
+  }
+fi
