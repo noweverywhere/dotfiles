@@ -12,6 +12,7 @@ fi
 if command -v brew >/dev/null 2>&1; then
   eval "$(brew shellenv)"
 fi
+export PATH="/opt/homebrew/opt/mariadb@10.11/bin:$PATH"
 
 export MANPAGER='NP=true nvim +Man!'
 
